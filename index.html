@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Teddy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .message-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Hero Section -->
+    <div class="hero-gradient text-white py-20 px-4 md:px-10">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">For Eniola</h1>
+            <p class="text-xl md:text-2xl mb-8">You're stronger than you think</p>
+            <div class="w-24 h-1 bg-white bg-opacity-50 mx-auto mb-10"></div>
+            
+            <div class="floating inline-block zoom-in">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d59821e7-b07a-4bfa-9bad-91ca64814a3b.png" alt="Illustration of a young woman smiling confidently with sun rays shining behind her, symbolizing hope" class="rounded-lg shadow-xl border-4 border-white">
+            </div>
+        </div>
+    </div>
+
+    <!-- Encouragement Section -->
+    <div class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12 fade-in">Thoughts For You</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Message Card 1 -->
+                <div class="message-card bg-white p-6 rounded-lg shadow-md fade-in hover:border-blue-400 border-2 border-transparent">
+                    <div class="text-blue-500 text-4xl mb-4">❀</div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">You Matter</h3>
+                    <p class="text-gray-600">Your presence makes a difference in this world more than you realize.</p>
+                </div>
+                 <!-- Message Card 2 -->
+                <div class="message-card bg-white p-6 rounded-lg shadow-md fade-in hover:border-yellow-400 border-2 border-transparent" style="animation-delay: 0.2s">
+                    <div class="text-yellow-500 text-4xl mb-4">🏆</div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Congratulations Graduate!</h3>
+                    <p class="text-gray-600">Four years of hard work have paid off. This achievement is just the beginning!</p>
+                </div>
+                
+                <!-- Message Card 3 -->
+                <div class="message-card bg-white p-6 rounded-lg shadow-md fade-in hover:border-purple-400 border-2 border-transparent" style="animation-delay: 0.4s">
+                    <div class="text-purple-500 text-4xl mb-4">❁</div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Proud of You</h3>
+                    <p class="text-gray-600">Taking steps forward, no matter how small, is something to be proud of.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Affirmations -->
+    <div class="py-16 px-4 bg-gray-50">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Click For Encouragement</h2>
+            <p class="text-gray-600 mb-8">When you need a little boost, tap the button below</p>
+            
+            <button id="affirmationBtn" class="bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 px-6 rounded-full shadow-md transform transition-all hover:scale-105 focus:outline-none">
+                Give Me Strength
+            </button>
+            
+            <div id="affirmationDisplay" class="mt-8 p-6 bg-white rounded-lg shadow-md max-w-md mx-auto hidden">
+                <p id="affirmationText" class="text-xl text-gray-800 italic"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Gallery -->
+
+ <div class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Celebrating Your Journey</h2>
+            <div class="grid grid-cols-1 gap-6 mb-12">
+                <div class="overflow-hidden rounded-lg shadow-lg relative group">
+                    <img src="image8.jpg" alt="Special memory from our time together" class="w-full h-64 sm:h-80 md:h-96 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <!-- <p class="text-white text-center p-4 font-medium">A cherished memory from your journey</p> -->
+                    </div>
+    <div class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Beautiful Memories</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="image1.jpg" alt="Eniola's happiest moments" class="w-full h-64 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="image10.jpg" alt="Eniola's proudest achievements" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <!-- Voice Note -->
+    <div class="py-16 px-4 bg-gray-50">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">A Personal Message</h2>
+            <audio controls class="w-full max-w-xs sm:max-w-sm md:max-w-md mx-auto mb-6">
+                <source src="audio" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            
+    </div>
+
+    <!-- Personal Note -->
+    <div class="py-16 px-4">
+        <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="md:flex">
+                <div class="p-8">
+                    <div class="uppercase tracking-wide text-sm text-indigo-500 font-semibold">A Note</div>
+                    <p class="mt-2 text-gray-600">
+                        Even though paths may change and circumstances evolve, 
+                        the care and respect I have for you remains constant. 
+                        I believe in your ability to navigate this transition 
+                        and find your next great opportunity. Wishing you clarity, 
+                        peace, and success in whatever comes next Oluwa Darasimi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Inspiration -->
+    <div class="py-16 px-4 bg-gradient-to-r from-blue-50 to-purple-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Daily Inspiration</h2>
+            
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/3 mb-6 md:mb-0 md:pr-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/be4576ea-d8dd-4a4d-a57b-6a2b7d54e655.png" alt="Beautiful sunrise over mountains with a quote about new beginnings" class="rounded-lg w-full">
+                    </div>
+                    <div class="md:w-2/3">
+                        <blockquote class="text-xl italic text-gray-700 mb-4">
+                            "You are never too old to set another goal or to dream a new dream."
+                        </blockquote>
+                        <p class="text-right text-gray-600">- C.S. Lewis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signout & Congratulations -->
+    <div class="py-16 px-4 bg-gradient-to-r from-blue-100 to-purple-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Congratulations Graduating Star!</h2>
+            <div class="bg-white p-8 rounded-lg shadow-md max-w-2xl mx-auto mb-8">
+                <p class="text-xl text-gray-800 mb-4">
+                    Though this chapter ends, your story continues its magnificent journey.
+                </p>
+                <p class="text-gray-600">
+                    Here's to new beginnings and all the wonderful things ahead!
+                </p>
+            </div>
+            <div class="flex justify-center">
+                <img src="image3.jpg" alt="Celebratory graduation moment" class="rounded-full w-32 h-32 object-cover border-4 border-white shadow-lg">
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white py-8 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <p>Made with love and admiration from Demilade for the incredible woman you are</p>
+            <p class="mt-2 text-gray-400 text-sm">I'm cheering for your success every step of the way mamacita</p>
+        </div>
+    </footer>
+
+    <script>
+        // Affirmations Array
+        const affirmations = [
+            "You've overcome challenges before, and you'll overcome this too.",
+            "Your potential is limitless, even when you can't see it.",
+            "Progress isn't linear - celebrate every small victory.",
+            "You are capable of more than you know.",
+            "Tough times don't last, but tough people do - and you're one of them.",
+            "Every ending is a new beginning in disguise.",
+            "You have unique gifts that the world needs.",
+            "Trust the process of your journey.",
+            "Your value isn't defined by any single chapter of your life.",
+            "New opportunities are just around the corner."
+        ];
+        
+        // DOM Elements
+        const affirmationBtn = document.getElementById('affirmationBtn');
+        const affirmationDisplay = document.getElementById('affirmationDisplay');
+        const affirmationText = document.getElementById('affirmationText');
+        
+        // Event Listeners
+        affirmationBtn.addEventListener('click', function() {
+            // Get random affirmation
+            const randomIndex = Math.floor(Math.random() * affirmations.length);
+            const randomAffirmation = affirmations[randomIndex];
+            
+            // Display affirmation with animation
+            affirmationText.textContent = randomAffirmation;
+            affirmationDisplay.classList.remove('hidden');
+            affirmationDisplay.classList.add('animate__animated', 'animate__fadeIn');
+            
+            // Remove animation class after it completes
+            setTimeout(() => {
+                affirmationDisplay.classList.remove('animate__animated', 'animate__fadeIn');
+            }, 1000);
+        });
+        
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.fade-in').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+
